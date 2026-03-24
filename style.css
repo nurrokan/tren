@@ -1,0 +1,688 @@
+/* ===== FONT TANIMLARI ===== */
+@font-face {
+  font-family: 'Arakom';
+  src: url('fonts/Arakom.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'WinSoftPro';
+  src: url('fonts/WinSoftPro-Med.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --bg1: #87ceeb;
+  --bg2: #d9f6ff;
+  --grass1: #7ed957;
+  --grass2: #3ea54a;
+  --rail: #444;
+  --wood: #7a4c2f;
+  --shadow: 0 8px 20px rgba(0,0,0,.18);
+  --shadow-strong: 0 14px 30px rgba(0,0,0,.24);
+  --panel: rgba(255,255,255,.92);
+  --correct: #2fcf7b;
+  --wrong: #ff4c4c;
+  --text: #0e2a3e;
+  --slot-border: rgba(255,255,255,.75);
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Arakom', 'Tajawal', system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 12%, #ffffffaa 0 5%, transparent 6%),
+    radial-gradient(circle at 80% 16%, #ffffff88 0 4%, transparent 5%),
+    radial-gradient(circle at 55%  7%, #ffffff99 0 6%, transparent 7%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 60%, #9ce26f 60%, var(--grass1) 82%, var(--grass2) 100%);
+}
+
+#app {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ===== CLOUDS ===== */
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 100px;
+  opacity: .82;
+  animation: cloudMove linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before { width: 55%; height: 110%; top: -45%; left: 12%; }
+.cloud::after  { width: 42%; height:  85%; top: -28%; right: 12%; }
+@keyframes cloudMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-200px); }
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.hud-group, .action-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hud-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  font-weight: 800;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+.hud-card .lbl { color: #4a667d; font-size: .82rem; }
+.hud-card .val { color: #083b7a; font-size: 1rem; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 9px 15px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .14s, filter .14s, box-shadow .18s;
+  color: #fff;
+}
+.btn:hover  { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.btn-primary { background: linear-gradient(135deg, #1e90ff, #4361ee); }
+.btn-success { background: linear-gradient(135deg, #2ccf74, #1b9c55); }
+.btn-danger  { background: linear-gradient(135deg, #ff5a72, #ea3d57); }
+.btn-warning { background: linear-gradient(135deg, #ffbf1f, #ff9d00); color: #4c2b00; }
+.btn-purple  { background: linear-gradient(135deg, #a263ff, #6d3cff); }
+.btn-dark    { background: linear-gradient(135deg, #375a7f, #20364d); }
+.btn-light   { background: linear-gradient(135deg, #ffffff, #dff0ff); color: #173c55; }
+
+/* ===== BANNER ===== */
+.goal-banner {
+  position: absolute;
+  top: 64px;
+  left: 50%; transform: translateX(-50%);
+  z-index: 12;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.88);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+  font-size: clamp(.82rem, 1.3vw, 1.05rem);
+  text-align: center;
+  white-space: nowrap;
+  max-width: min(96vw, 960px);
+}
+.goal-banner .accent { color: #d83f3f; font-weight: 800; }
+
+/* ===== PROGRESS ===== */
+.progress-wrap {
+  position: absolute;
+  top: 108px;
+  left: 50%; transform: translateX(-50%);
+  width: min(90vw, 880px);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.progress-bar {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.4);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.5);
+}
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #19d27d, #42a5f5, #7c4dff);
+  transition: width .35s ease;
+}
+.progress-lbl {
+  font-weight: 800;
+  font-size: .88rem;
+  color: #12324b;
+  white-space: nowrap;
+}
+
+/* ===== SHELF ===== */
+.shelf-wrap {
+  position: absolute;
+  top: 136px;
+  left: 50%; transform: translateX(-50%);
+  width: min(94vw, 1380px);
+  height: min(30vh, 260px);
+  z-index: 10;
+}
+
+.shelf-label {
+  position: absolute;
+  top: -10px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,255,255,.9);
+  border-radius: 999px;
+  padding: 6px 18px;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  font-size: .9rem;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+#shelf {
+  position: absolute;
+  inset: 16px 0 0;
+  border-radius: 28px;
+  background: rgba(255,255,255,.15);
+  border: 2px dashed rgba(255,255,255,.7);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+}
+
+/* ===== DAY CARDS ===== */
+.day-card {
+  position: absolute;
+  width: min(22vw, 220px);
+  max-width: 220px;
+  min-width: 130px;
+  height: min(13vh, 92px);
+  min-height: 76px;
+  border-radius: 18px;
+  padding: 10px 14px;
+  background: linear-gradient(145deg, #ffcf7c, #ffa952);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(.9rem, 1.5vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: var(--shadow-strong);
+  border: 2px solid rgba(255,255,255,.5);
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  transition: transform .16s, box-shadow .16s, filter .16s;
+  z-index: 5;
+}
+.day-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.3), transparent 45%);
+  pointer-events: none;
+}
+.day-card:hover { transform: translateY(-3px); }
+.day-card.dragging {
+  cursor: grabbing;
+  transform: rotate(-2deg) scale(1.07);
+  z-index: 999;
+  box-shadow: 0 22px 40px rgba(0,0,0,.3);
+  filter: brightness(1.04);
+}
+.day-card.locked {
+  cursor: default;
+  background: linear-gradient(145deg, #41d87f, #17a55d);
+}
+.day-card.wrong-glow { animation: wrongShake .44s ease; }
+@keyframes wrongShake {
+  0%,100% { transform: translateX(0); }
+  25%  { transform: translateX(10px); }
+  50%  { transform: translateX(-10px); }
+  75%  { transform: translateX(8px); }
+}
+
+/* ===== SCENE ===== */
+.scene {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 44vh;
+  z-index: 8;
+}
+
+.tracks {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 104px;
+  height: 38px;
+  background: repeating-linear-gradient(90deg, var(--wood) 0 16px, transparent 16px 62px);
+  border-top:  7px solid var(--rail);
+  border-bottom: 7px solid var(--rail);
+  box-shadow: 0 6px 0 rgba(0,0,0,.07);
+}
+
+/* ===== TRAIN ===== */
+#train {
+  position: absolute;
+  right: 0;
+  bottom: 128px;
+  display: flex;
+  flex-direction: row;      /* locomotive first = rightmost */
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-right: 12px;
+  width: 100%;
+  transition: transform 3.8s cubic-bezier(.32,.01,.2,1);
+}
+#train.exit { transform: translateX(120%); }
+
+/* ===== LOCOMOTIVE (SVG container) ===== */
+.locomotive {
+  position: relative;
+  width: min(22vw, 310px);
+  min-width: 200px;
+  height: min(20vh, 210px);
+  min-height: 160px;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.loco-svg { width: 100%; height: 100%; overflow: visible; }
+
+/* Smoke from chimney */
+.smoke {
+  position: absolute;
+  top: -10px;
+  right: 8%;          /* chimney is on the right (front) side */
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  filter: blur(1px);
+  animation: smokeUp 2.2s linear infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+.smoke.s2 { animation-delay: .72s; }
+.smoke.s3 { animation-delay: 1.45s; }
+@keyframes smokeUp {
+  0%   { transform: translate(0,0) scale(.35); opacity: 0; }
+  18%  { opacity: .8; }
+  100% { transform: translate(30px, -80px) scale(2.4); opacity: 0; }
+}
+
+/* ===== SLOTS ROW (wagons) ===== */
+#slotsRow {
+  display: flex;
+  flex-direction: row;  /* slot 0 closest to loco (right) */
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* ===== DROP SLOT (wagon car) ===== */
+.drop-slot {
+  position: relative;
+  width: min(12vw, 148px);
+  min-width: 96px;
+  height: min(15vh, 165px);
+  min-height: 118px;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(180deg, #5b8cff 0%, #3a6bdd 55%, #2a52b0 100%);
+  border: 3px solid rgba(255,255,255,.45);
+  box-shadow: var(--shadow-strong), inset 0 1px 0 rgba(255,255,255,.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 6px 28px;
+  transition: transform .18s, background .18s, border-color .18s, box-shadow .18s;
+}
+
+/* Wagon body top strip */
+.drop-slot::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  border-radius: 10px 10px 0 0;
+  background: rgba(255,255,255,.18);
+}
+
+/* Wagon wheels (left and right) */
+.drop-slot .w-left,
+.drop-slot .w-right {
+  position: absolute;
+  bottom: -14px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #555, #1a1a1a);
+  border: 3px solid #7f8c8d;
+  z-index: 1;
+}
+.drop-slot .w-left  { left: 14px; }
+.drop-slot .w-right { right: 14px; }
+/* Wheel hub */
+.drop-slot .w-left::after,
+.drop-slot .w-right::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #7f8c8d;
+}
+
+/* Wagon coupler (left side, connects to next wagon) */
+.drop-slot .coupler {
+  position: absolute;
+  left: -10px;
+  bottom: 10px;
+  width: 10px; height: 6px;
+  background: #7f8c8d;
+  border-radius: 2px;
+}
+
+/* Slot number badge */
+.slot-num {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  color: #163047;
+  display: grid; place-items: center;
+  font-size: .78rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  z-index: 2;
+}
+
+/* Slot mark (✔ / ✘) */
+.slot-mark {
+  position: absolute;
+  inset: 0;
+  display: grid; place-items: center;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0,0,0,.25);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+  z-index: 30;
+}
+.drop-slot.show-mark .slot-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Drop slot states */
+.drop-slot.active {
+  background: linear-gradient(180deg, #7faaff, #5580ee);
+  border-color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.18), var(--shadow-strong);
+}
+.drop-slot.filled {
+  border-color: rgba(255,255,255,.6);
+  background: linear-gradient(180deg, #ff9060, #e8633a);
+}
+.drop-slot.correct-slot {
+  background: linear-gradient(145deg, #3bd180, #12a35b);
+  border-color: #b9ffd7;
+}
+.drop-slot.wrong-slot {
+  background: linear-gradient(145deg, #ff7a7a, #ff4b4b);
+  border-color: #ffd3d3;
+}
+
+/* ===== BOTTOM CONTROLS ===== */
+.bottom-controls {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: 14px;
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===== TOAST ===== */
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%) translateY(16px);
+  min-width: 240px;
+  max-width: min(88vw, 660px);
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: rgba(14,30,47,.9);
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  font-size: .95rem;
+  box-shadow: var(--shadow-strong);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s, transform .22s;
+  z-index: 100;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== FLOATING SCORE ===== */
+.floating {
+  position: absolute;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 90;
+  animation: floatUp .95s ease forwards;
+  text-shadow: 0 3px 8px rgba(0,0,0,.22);
+}
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(10px) scale(.8); }
+  20%  { opacity: 1; }
+  to   { opacity: 0; transform: translateY(-50px) scale(1.12); }
+}
+
+/* ===== SPARKS ===== */
+.spark {
+  position: absolute;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: spark 600ms ease forwards;
+  z-index: 120;
+}
+@keyframes spark {
+  from { opacity: 1; transform: translate(0,0) scale(1); }
+  to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.1); }
+}
+
+/* ===== SCREENS / MODALS ===== */
+.screen, .modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(6,16,28,.65);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+.screen.show, .modal.show { display: flex; }
+
+.panel {
+  width: min(92vw, 740px);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(235,246,255,.98));
+  box-shadow: 0 28px 55px rgba(0,0,0,.28);
+  padding: 26px;
+  text-align: center;
+  color: #18344b;
+  position: relative;
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -100px auto auto -100px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66,165,245,.18), transparent 70%);
+  pointer-events: none;
+}
+.panel h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  line-height: 1.05;
+}
+.panel p {
+  margin: 6px 0;
+  font-size: clamp(.92rem, 1.6vw, 1.15rem);
+  color: #34536c;
+  font-weight: 700;
+}
+.panel .row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.panel .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.mini-stat {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+}
+.mini-stat .big {
+  display: block;
+  color: #124986;
+  font-size: 1.45rem;
+  margin-top: 4px;
+}
+.stars { font-size: 1.8rem; letter-spacing: 5px; margin-top: 7px; }
+
+/* ===== SHOP ===== */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.shop-item {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.shop-item h3 { margin: 7px 0; font-size: 1.1rem; }
+.shop-item p  { font-size: .92rem; min-height: 44px; margin: 0 0 10px; }
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff6db;
+  color: #7a5000;
+  font-weight: 900;
+  border-radius: 999px;
+  padding: 6px 11px;
+  margin-bottom: 8px;
+}
+
+/* ===== CONFETTI ===== */
+#confetti { position: absolute; inset: 0; pointer-events: none; z-index: 150; overflow: hidden; }
+.confetti-piece {
+  position: absolute;
+  width: 11px; height: 17px;
+  opacity: .92;
+  animation: confettiFall linear forwards;
+  border-radius: 3px;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 1; }
+}
+
+/* ===== ANIMATIONS ===== */
+.pulse  { animation: pulse .65s ease; }
+.bounce { animation: bounce .55s ease; }
+@keyframes pulse  {
+  0%  { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100%{ transform: scale(1); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  30%     { transform: translateY(-12px); }
+  60%     { transform: translateY(4px); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .goal-banner    { top: 60px; }
+  .progress-wrap  { top: 102px; }
+  .shelf-wrap     { top: 130px; height: 240px; }
+  .scene          { height: 42vh; }
+}
+
+@media (max-width: 820px) {
+  .top-bar { flex-direction: column; align-items: stretch; }
+  .hud-group, .action-group { justify-content: center; }
+  .goal-banner    { top: 148px; font-size: .78rem; }
+  .progress-wrap  { top: 192px; }
+  .shelf-wrap     { top: 218px; height: 200px; }
+  .scene          { height: 36vh; }
+  .tracks         { bottom: 92px; }
+  #train          { bottom: 112px; gap: 4px; }
+  .drop-slot      { min-width: 72px; }
+  .locomotive     { min-width: 160px; }
+  .day-card       { min-width: 110px; height: 68px; font-size: .88rem; }
+  .bottom-controls{ bottom: 10px; }
+}
